@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>С днём рождения, Фера!</title>
+<style>
+body {
+  margin:0; font-family: Arial; background: linear-gradient(135deg,#FBC2EB,#FEE140);
+  display:flex; justify-content:center; align-items:center; height:100vh; overflow:hidden; text-align:center; position:relative;
+}
+.screen {
+  display:none; max-width:420px; padding:25px; background: rgba(255,255,255,0.75); backdrop-filter: blur(10px); border-radius:20px; position:relative; z-index:10;
+}
+.active { display:block; }
+button { padding:10px 20px; border:none; border-radius:20px; background:white; cursor:pointer; margin:5px; }
+button:hover { background:#ffe5b4; }
+.star, .confetti { position:absolute; border-radius:50%; pointer-events:none; }
+.star { width:3px; height:3px; background:white; opacity:0; }
+</style>
+</head>
+<body>
+
+<div id="s1" class="screen active">
+  <h1>С днём рождения, Фера! 🥳</h1>
+  <p>Я хотел поздравить тебя чуть по-особенному</p>
+  <button id="startBtn">Открыть 🎁</button>
+</div>
+
+<div id="s2" class="screen">
+  <p id="text"></p>
+  <div>
+    <button id="prevBtn">Назад</button>
+    <button id="nextBtn">Дальше</button>
+  </div>
+</div>
+
+<div id="s3" class="screen">
+  <h2>С днём рождения ещё раз 💫</h2>
+  <p>Пусть этот день будет именно таким, каким ты хочешь его видеть 🎉</p>
+  <button id="restartBtn" style="opacity:0.7;">начать заново</button>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+
+const pages=[
+"Фера, я долго думал, как поздравить тебя, чтобы это было не просто обычным сообщением",
+"Ты особенная, и хочется сделать что-то с душой",
+"Поэтому решил сделать чтот то чуть более необычное",
+"Не идеально, но зато от себя 🙂",
+"Надеюсь, этот день принесёт тебе улыбки и радость",
+"Сегодня твой день, наслаждайся им на полную!"
+];
+
+let i=0;
+const s1=document.getElementById("s1");
+const s2=document.getElementById("s2");
+const s3=document.getElementById("s3");
+const text=document.getElementById("text");
+
+document.getElementById("startBtn").addEventListener("click", ()=>{
+  s1.classList.remove("active");
+  s2.classList.add("active");
+  text.innerText=pages[i];
+});
+
+document.getElementById("nextBtn").addEventListener("click", ()=>{
+  if(i<pages.length-1){
+    i++;
+    text.innerText=pages[i];
+  } else {
+    s2.classList.remove("active");
+    s3.classList.add("active");
+    boom();
+  }
+});
+
+document.getElementById("prevBtn").addEventListener("click", ()=>{
+  if(i>0){ i--; text.innerText=pages[i]; }
+});
+
+document.getElementById("restartBtn").addEventListener("click", ()=>{
+  i=0;
+  s3.classList.remove("active");
+  s1.classList.add("active");
+});
+
+// Финальный взрыв конфетти
+function boom(){
+  for(let j=0;j<600;j++){
+    let d=document.createElement("div");
+    d.className="confetti";
+    d.style.background=`hsl(${Math.random()*360},100%,60%)`;
+    d.style.width=d.style.height="6px";
+    d.style.left="50%";
+    d.style.top="50%";
+    document.body.appendChild(d);
+
+    let x=(Math.random()-0.5)*1000;
+    let y=(Math.random()-0.5)*1000;
+
+    d.animate([
+      {transform:"translate(0,0)",opacity:1},
+      {transform:`translate(${x}px,${y}px)`,opacity:0}
+    ],{duration:2500, easing:'ease-out'});
+
+    setTimeout(()=>d.remove(),2500);
+  }
+}
+
+// Мерцающие звёздочки на фоне
+for(let s=0;s<80;s++){
+  let star=document.createElement("div");
+  star.className="star";
+  star.style.top=Math.random()*100+"%";
+  star.style.left=Math.random()*100+"%";
+  document.body.appendChild(star);
+
+  let duration=1000+Math.random()*2000;
+  star.animate([
+    {opacity:0},
+    {opacity:1},
+    {opacity:0}
+  ],{duration:duration, iterations:Infinity});
+}
+
+});
+</script>
+
+</body>
+</html>
